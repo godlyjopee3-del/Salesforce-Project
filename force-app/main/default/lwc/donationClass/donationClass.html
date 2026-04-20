@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Opportunity Details" icon-name="standard:opportunity">
+        <div class="slds-p-around_medium">
+            <p><strong>Opportunity Name:</strong> {oppName}</p>
+            <p><strong>Account Name:</strong> {accName}</p>
+            <p><strong>Amount:</strong> {amount}</p>
+            <p><strong>Stage:</strong> {stage}</p>
+            <p><strong>Close Date:</strong> {closeDate}</p>
+            <p>
+                <strong>Donation Type:</strong>
+                <span class={donationClass}>{donationType}</span>
+            </p>
+        </div>
+    </lightning-card>
+</template>

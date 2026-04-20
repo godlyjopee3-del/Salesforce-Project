@@ -1,0 +1,42 @@
+<template>
+  <lightning-card title="My Opportunities" icon-name="standard:opportunity">
+    
+    <!-- If data is available -->
+    <template if:true={opportunityList.data}>
+      <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_col-bordered">
+        <thead>
+          <tr>
+            <th>Opportunity Name</th>
+            <th>Stage</th>
+            <th>Amount</th>
+            <th>Close Date</th>
+            <th>Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Loop through each opportunity -->
+          <template for:each={opportunityList.data} for:item="opp">
+            <tr key={opp.Id}>
+              <td>{opp.Name}</td>
+              <td>{opp.StageName}</td>
+              <td>{opp.Amount}</td>
+              <td>{opp.CloseDate}</td>
+              <td>{opp.Owner.Name}</td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </template>
+
+    <!-- If there is an error -->
+    <template if:true={opportunityList.error}>
+      <p>Error loading opportunities</p>
+    </template>
+
+    <!-- If no data is found -->
+    <template if:false={opportunityList.data}>
+      <p>No opportunities found</p>
+    </template>
+
+  </lightning-card>
+</template>

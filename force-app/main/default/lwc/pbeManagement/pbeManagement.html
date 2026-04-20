@@ -1,0 +1,45 @@
+<template>
+
+    <!-- header -->
+    <div class="header">
+        <h1 class="header-title">Pricebook Management</h1>
+    </div>
+
+    <!-- summary -->
+     <div style="margin:15px; text-align:center;">
+       <p>Total Records: {totalCount}</p>
+        <p>Active Records: {activeCount}</p> 
+        <p style="color:#555; font-style:italic;">Manage your pricebook entries below.</p>
+     </div>
+
+     <!-- progressbar with watermark logo -->
+    <div class="progress-wrapper">
+        <lightning-card title="Lead Progress" class="progress-card">
+            <!-- Watermark logo in background -->
+            <div class="logo-watermark">
+                <img src={logoUrl} alt="IncrescoLogo" class="logostyle"/>
+            </div>
+            
+            <!-- Progress bar -->
+            <lightning-progress-bar value={score} variant="success"></lightning-progress-bar>
+            <!-- Text display -->
+            <p class="slds-m-top_small">Lead Score: {score}%</p>
+        </lightning-card>
+    </div>
+
+    <!-- data table -->
+    
+ <lightning-card title="Pricebook Entries">
+        <template if:true={entries.data}>
+            <lightning-datatable
+            key-field="Id"
+            data={entries.data}
+            columns={columns}
+            draft-values={draftValues}
+           
+            onsave={handleSave}>
+            </lgit ightning-datatable>
+        </template>
+    </lightning-card>
+    
+</template>

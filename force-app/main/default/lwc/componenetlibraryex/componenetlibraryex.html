@@ -1,0 +1,19 @@
+<template>
+    //input fields
+    <lightning-input label="name" data-id="name" ></lightning-input>
+    <lightning-input label="Age" type="number" data-id="Age" ></lightning-input>
+    
+    
+
+    <lightning-button
+        variant="brand"
+        label="Submit"
+        title="Title"
+        onclick={handleClick}
+        class="slds-m-left_x-small">
+    </lightning-button>
+   
+    <template if:true={submitted}>
+        <p>you submitted: {formData.Name}, Age: {formData.Age}</p>
+    </template>
+</template>
