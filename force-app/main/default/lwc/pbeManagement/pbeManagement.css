@@ -1,0 +1,59 @@
+/* Header container */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0070d2;
+    padding: 10px;
+    color: white;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0070d2;
+    padding: 10px;
+    color: white;
+}
+
+.logostyle {
+    width: auto;
+    height: 120px;
+    opacity: 0.10;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.progress-wrapper {
+    position: relative;
+    margin: 20px 0;
+}
+
+.progress-card {
+    position: relative;
+    min-height: 180px;
+}
+
+.logo-watermark {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Progress bar styling - override default blue with green */
+lightning-progress-bar {
+    --slds-c-progress-bar-color-background: #e0e0e0;
+    --slds-c-progress-bar-color-background-fill: #2e844a;
+}

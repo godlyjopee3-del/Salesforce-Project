@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="Lead score Input">
+    <lightning-input
+        type="number"
+        label="Enter Lead Score"
+        value={scoreInput}
+        min="0"
+        max="100"
+        message-when-range-underflow="Please enter a value greater than or equal to 1."
+        message-when-range-overflow="Please enter a value less than or equal to 100.">
+    </lightning-input>
+    <lightning-button
+    label="Update"
+    onclick={handleUpdate}
+    class="slds-m-top_small">
+    </lightning-button>
+<!--child Component-->
+<c-lead-progress-bar score={score}></c-lead-progress-bar>
+
+</lightning-card>
+</template>
